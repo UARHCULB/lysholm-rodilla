@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala de Lysholm-Tegner - Evaluación Funcional Unidad de Rodilla</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            opacity: 0.95;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .form-content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .question {
+            margin-bottom: 25px;
+        }
+
+        .question-label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .required {
+            color: #e74c3c;
+            margin-left: 4px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: flex-start;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .radio-option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .radio-option input[type="radio"] {
+            margin-right: 12px;
+            margin-top: 3px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+        }
+
+        .radio-option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .radio-option:has(input[type="radio"]:checked) {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .score-display h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .score-number {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .score-category {
+            font-size: 20px;
+            opacity: 0.95;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #f8f9ff;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #c3e6cb;
+            display: none;
+        }
+
+        .admin-panel {
+            background: #f8f9fa;
+            padding: 30px;
+            border-top: 3px solid #667eea;
+            margin-top: 40px;
+        }
+
+        .admin-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 0;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .form-content {
+                padding: 30px 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .info-box p {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Estilos para la tabla de pacientes */
+        #patientTable tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+            transition: background 0.2s ease;
+        }
+
+        #patientTable tbody tr:hover {
+            background: #f8f9ff;
+        }
+
+        #patientTable tbody td {
+            padding: 12px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .btn-action {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            margin: 0 3px;
+        }
+
+        .btn-view {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #5568d3;
+            transform: translateY(-1px);
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .category-excelente {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .category-regular {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .category-malo {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .moment-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #e8f4f8;
+            color: #667eea;
+        }
+
+        /* Modal para ver detalles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .close {
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+            transition: transform 0.2s ease;
+        }
+
+        .close:hover {
+            transform: scale(1.2);
+        }
+
+        .modal-body {
+            padding: 30px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .detail-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #667eea;
+            min-width: 180px;
+            font-size: 14px;
+        }
+
+        .detail-value {
+            color: #333;
+            flex: 1;
+            font-size: 14px;
+        }
+
+        /* Sistema de autenticación */
+        .auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .auth-box {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            max-width: 400px;
+            width: 90%;
+            animation: slideDown 0.3s ease;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-icon {
+            font-size: 64px;
+            margin-bottom: 15px;
+        }
+
+        .auth-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .auth-subtitle {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .auth-input-group {
+            margin-bottom: 20px;
+        }
+
+        .auth-label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .auth-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .auth-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .auth-error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .auth-success {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .auth-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .locked-panel {
+            position: relative;
+            filter: blur(5px);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .unlock-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            z-index: 100;
+        }
+
+        .unlock-message .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .unlock-button {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .unlock-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .password-strength {
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        .strength-bar {
+            height: 4px;
+            border-radius: 2px;
+            margin-top: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .strength-weak { background: #e74c3c; width: 33%; }
+        .strength-medium { background: #f39c12; width: 66%; }
+        .strength-strong { background: #27ae60; width: 100%; }
+
+        .auth-links {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .auth-link {
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .auth-link:hover {
+            text-decoration: underline;
+        }
+
+        .session-info {
+            background: #e8f4f8;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .session-info-text {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .btn-logout {
+            padding: 6px 15px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-logout:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Escala de Lysholm-Tegner</h1>
+            <p>Evaluación Funcional Unidad de Rodilla</p>
+            <p style="margin-top: 10px; font-size: 14px;">⏱️ Tiempo estimado: 5 minutos</p>
+        </div>
+
+        <div class="form-content">
+            <div class="info-box">
+                <p><strong>Instrucciones:</strong> Por favor, responda todas las preguntas marcando la opción que mejor describe su situación actual. Los datos serán utilizados de forma anónima para investigación y mejora de la calidad asistencial.</p>
+            </div>
+
+            <form id="lysholmForm">
+                <!-- SECCIÓN 1: DATOS DEL PACIENTE -->
+                <div class="section">
+                    <h2 class="section-title">📊 Datos del Paciente</h2>
+
+                    <div class="question">
+                        <label class="question-label">
+                            Momento de evaluación <span class="required">*</span>
+                        </label>
+                        <select name="momento" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="pre">Pre-operatorio</option>
+                            <option value="post3">Post-operatorio (3 meses)</option>
+                            <option value="post6">Post-operatorio (6 meses)</option>
+                            <option value="post12">Post-operatorio (12 meses)</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">
+                            DNI <span class="required">*</span>
+                        </label>
+                        <input type="text" name="dni" id="dniInput" required placeholder="Ej: 12345678A" pattern="[0-9]{8}[A-Za-z]" title="Formato: 8 números seguidos de una letra (Ej: 12345678A)" maxlength="9" style="text-transform: uppercase;">
+                        <small style="color: #666; font-size: 13px; display: block; margin-top: 5px;">
+                            📝 Formato: 8 números + letra (Ej: 12345678A)
+                        </small>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">
+                            Fecha de cirugía
+                        </label>
+                        <input type="date" name="fechaCirugia">
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">
+                            Edad <span class="required">*</span>
+                        </label>
+                        <input type="number" name="edad" required min="18" max="110" placeholder="Ej: 65">
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">
+                            Sexo <span class="required">*</span>
+                        </label>
+                        <select name="sexo" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="hombre">Hombre</option>
+                            <option value="mujer">Mujer</option>
+                            <option value="otro">Prefiero no contestar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 2: ESCALA DE LYSHOLM -->
+                <div class="section">
+                    <h2 class="section-title">🦵 Escala de Lysholm</h2>
+
+                    <!-- Pregunta 1: Cojera -->
+                    <div class="question">
+                        <label class="question-label">
+                            1. Cojera <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="cojera" value="5" id="cojera1" required>
+                                <label for="cojera1">Ninguna (5 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="cojera" value="3" id="cojera2">
+                                <label for="cojera2">Leve u ocasional (3 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="cojera" value="0" id="cojera3">
+                                <label for="cojera3">Acentuada y constante (0 puntos)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 2: Apoyo -->
+                    <div class="question">
+                        <label class="question-label">
+                            2. Apoyo <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="apoyo" value="5" id="apoyo1" required>
+                                <label for="apoyo1">Ninguno (5 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="apoyo" value="2" id="apoyo2">
+                                <label for="apoyo2">Bastón o muleta (2 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="apoyo" value="0" id="apoyo3">
+                                <label for="apoyo3">Bipedestación imposible (0 puntos)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 3: Bloqueo y enganche -->
+                    <div class="question">
+                        <label class="question-label">
+                            3. Bloqueo y enganche <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="bloqueo" value="15" id="bloqueo1" required>
+                                <label for="bloqueo1">Ninguno (15 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="bloqueo" value="10" id="bloqueo2">
+                                <label for="bloqueo2">Enganche sin bloqueo (10 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="bloqueo" value="6" id="bloqueo3">
+                                <label for="bloqueo3">Bloqueo ocasional (6 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="bloqueo" value="2" id="bloqueo4">
+                                <label for="bloqueo4">Bloqueo frecuente (2 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="bloqueo" value="0" id="bloqueo5">
+                                <label for="bloqueo5">Bloqueo persistente durante el examen (0 puntos)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 4: Inestabilidad -->
+                    <div class="question">
+                        <label class="question-label">
+                            4. Inestabilidad <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="inestabilidad" value="25" id="inest1" required>
+                                <label for="inest1">Ninguna debilidad (25 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="inestabilidad" value="20" id="inest2">
+                                <label for="inest2">Rara vez durante ejercicio intenso (20 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="inestabilidad" value="15" id="inest3">
+                                <label for="inest3">Frecuente durante ejercicios intensos o que impiden la actividad deportiva (15 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="inestabilidad" value="10" id="inest4">
+                                <label for="inest4">Ocasional en la vida cotidiana (10 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="inestabilidad" value="5" id="inest5">
+                                <label for="inest5">Frecuente en la vida cotidiana (5 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="inestabilidad" value="0" id="inest6">
+                                <label for="inest6">A cada paso (0 puntos)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 5: Dolor -->
+                    <div class="question">
+                        <label class="question-label">
+                            5. Dolor <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="dolor" value="25" id="dolor1" required>
+                                <label for="dolor1">Ninguno (25 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="dolor" value="20" id="dolor2">
+                                <label for="dolor2">Inconstante o leve durante ejercicios intensos (20 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="dolor" value="15" id="dolor3">
+                                <label for="dolor3">Intenso durante ejercicios intensos (15 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="dolor" value="10" id="dolor4">
+                                <label for="dolor4">Intenso tras una marcha >2km (10 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="dolor" value="5" id="dolor5">
+                                <label for="dolor5">Intenso tras una marcha <2km (5 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="dolor" value="0" id="dolor6">
+                                <label for="dolor6">Constante (0 puntos)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 6: Hinchazón -->
+                    <div class="question">
+                        <label class="question-label">
+                            6. Hinchazón <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="hinchazon" value="10" id="hinch1" required>
+                                <label for="hinch1">Ninguna (10 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="hinchazon" value="6" id="hinch2">
+                                <label for="hinch2">Durante ejercicios intensos (6 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="hinchazon" value="2" id="hinch3">
+                                <label for="hinch3">Durante actividades comunes (2 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="hinchazon" value="0" id="hinch4">
+                                <label for="hinch4">Constante (0 puntos)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 7: Subida de escaleras -->
+                    <div class="question">
+                        <label class="question-label">
+                            7. Subida de escaleras <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="escaleras" value="10" id="esc1" required>
+                                <label for="esc1">Normal (10 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="escaleras" value="6" id="esc2">
+                                <label for="esc2">Dificultad leve (6 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="escaleras" value="2" id="esc3">
+                                <label for="esc3">Un peldaño a la vez (2 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="escaleras" value="0" id="esc4">
+                                <label for="esc4">Imposible (0 puntos)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 8: Ponerse en cuclillas -->
+                    <div class="question">
+                        <label class="question-label">
+                            8. Ponerse en cuclillas <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="cuclillas" value="5" id="cuc1" required>
+                                <label for="cuc1">Sin dificultad (5 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="cuclillas" value="4" id="cuc2">
+                                <label for="cuc2">Dificultad leve (4 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="cuclillas" value="2" id="cuc3">
+                                <label for="cuc3">No por encima de 90º (2 puntos)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="cuclillas" value="0" id="cuc4">
+                                <label for="cuc4">Imposible (0 puntos)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 3: ESCALA DE TEGNER -->
+                <div class="section">
+                    <h2 class="section-title">🏃 Escala de Tegner (Nivel de Actividad)</h2>
+
+                    <div class="question">
+                        <label class="question-label">
+                            9. Nivel de actividad actual <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="tegner" value="10" id="teg10" required>
+                                <label for="teg10">Nivel 10: Deporte de competición nivel nacional o internacional (fútbol)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="tegner" value="9" id="teg9">
+                                <label for="teg9">Nivel 9: Deporte de competición nivel inferior (fútbol, hockey sobre hielo, gimnasia)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="tegner" value="8" id="teg8">
+                                <label for="teg8">Nivel 8: Deporte de competición (squash, bádminton, atletismo-salto, esquí)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="tegner" value="7" id="teg7">
+                                <label for="teg7">Nivel 7: Deporte de competición (tenis, atletismo-carrera, motocross, balonmano, baloncesto)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="tegner" value="6" id="teg6">
+                                <label for="teg6">Nivel 6: Deporte de recreo (fútbol, hockey, squash, atletismo, campo a través)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="tegner" value="5" id="teg5">
+                                <label for="teg5">Nivel 5: Deporte de recreo (tenis, bádminton, balonmano, baloncesto, esquí, jogging)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="tegner" value="4" id="teg4">
+                                <label for="teg4">Nivel 4: Deporte de competición (ciclismo)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="tegner" value="3" id="teg3">
+                                <label for="teg3">Nivel 3: Jogging 2 entrenamientos/semana sobre suelo irregular</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="tegner" value="2" id="teg2">
+                                <label for="teg2">Nivel 2: Trabajo pesado (construcción, etc.)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="tegner" value="1" id="teg1">
+                                <label for="teg1">Nivel 1: Ciclismo, jogging en terreno plano</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="tegner" value="0" id="teg0">
+                                <label for="teg0">Nivel 0: Trabajo sedentario, marcha en terreno plano</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 4: SATISFACCIÓN -->
+                <div class="section">
+                    <h2 class="section-title">😊 Satisfacción (Post-operatorio)</h2>
+
+                    <div class="question">
+                        <label class="question-label">
+                            10. Satisfacción general con su rodilla (1=Muy insatisfecho, 10=Muy satisfecho)
+                        </label>
+                        <select name="satisfaccion">
+                            <option value="">Seleccione si es post-operatorio</option>
+                            <option value="1">1 - Muy insatisfecho</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5 - Neutral</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10 - Muy satisfecho</option>
+                        </select>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">
+                            11. ¿Volvería a operarse? (Solo post-operatorio)
+                        </label>
+                        <select name="volveria">
+                            <option value="">Seleccione si es post-operatorio</option>
+                            <option value="si">Sí</option>
+                            <option value="no">No</option>
+                            <option value="noestoy">No estoy seguro/a</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- PUNTUACIÓN -->
+                <div class="score-display" id="scoreDisplay" style="display: none;">
+                    <h3>Puntuación de Lysholm</h3>
+                    <div class="score-number" id="scoreNumber">0</div>
+                    <div class="score-category" id="scoreCategory">-</div>
+                </div>
+
+                <div class="success-message" id="successMessage">
+                    ✅ <strong>¡Formulario enviado con éxito!</strong> Sus datos han sido registrados correctamente.
+                </div>
+
+                <!-- BOTONES -->
+                <div class="button-group">
+                    <button type="button" class="btn-secondary" onclick="calculateScore()">
+                        🧮 Calcular Puntuación
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        ✉️ Enviar Formulario
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- PANEL DE ADMINISTRACIÓN -->
+        <div class="admin-panel" id="adminPanel">
+            <h2 class="admin-title">👨‍⚕️ Panel de Administración</h2>
+            
+            <!-- Información de sesión -->
+            <div id="sessionInfo" class="session-info" style="display: none;">
+                <div class="session-info-text">
+                    🔓 <strong>Sesión activa</strong> - Acceso autorizado
+                </div>
+                <div>
+                    <button class="btn-logout" onclick="logout()" title="Cerrar sesión">
+                        🚪 Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+
+            <!-- Estadísticas -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalResponses">0</div>
+                    <div class="stat-label">Total Respuestas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgScore">0</div>
+                    <div class="stat-label">Puntuación Media</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="preOpCount">0</div>
+                    <div class="stat-label">Pre-operatorio</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="postOpCount">0</div>
+                    <div class="stat-label">Post-operatorio</div>
+                </div>
+            </div>
+
+            <!-- Botones principales -->
+            <div class="button-group">
+                <button type="button" class="btn-primary" onclick="checkAuthAndExecute(exportToExcel)">
+                    📊 Exportar a Excel
+                </button>
+                <button type="button" class="btn-secondary" onclick="checkAuthAndExecute(togglePatientList)">
+                    👥 Gestionar Pacientes
+                </button>
+                <button type="button" class="btn-secondary" onclick="checkAuthAndExecute(clearAllData)" style="background: #e74c3c; color: white; border: none;">
+                    🗑️ Borrar Todo
+                </button>
+            </div>
+
+            <!-- Lista de pacientes -->
+            <div id="patientListContainer" style="display: none; margin-top: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="color: #333; font-size: 18px; margin: 0;">📋 Lista de Pacientes</h3>
+                    <div>
+                        <input type="text" id="searchInput" placeholder="🔍 Buscar por DNI..." style="padding: 8px 12px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 14px; width: 200px;">
+                        <select id="filterMomento" onchange="filterPatients()" style="padding: 8px 12px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 14px; margin-left: 10px;">
+                            <option value="">Todos los momentos</option>
+                            <option value="pre">Pre-operatorio</option>
+                            <option value="post3">Post-op 3m</option>
+                            <option value="post6">Post-op 6m</option>
+                            <option value="post12">Post-op 12m</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="overflow-x: auto; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <table id="patientTable" style="width: 100%; border-collapse: collapse;">
+                        <thead style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                            <tr>
+                                <th style="padding: 12px; text-align: left; font-weight: 600; font-size: 14px;">Fecha</th>
+                                <th style="padding: 12px; text-align: left; font-weight: 600; font-size: 14px;">DNI</th>
+                                <th style="padding: 12px; text-align: left; font-weight: 600; font-size: 14px;">Edad</th>
+                                <th style="padding: 12px; text-align: left; font-weight: 600; font-size: 14px;">Sexo</th>
+                                <th style="padding: 12px; text-align: left; font-weight: 600; font-size: 14px;">Momento</th>
+                                <th style="padding: 12px; text-align: center; font-weight: 600; font-size: 14px;">Lysholm</th>
+                                <th style="padding: 12px; text-align: center; font-weight: 600; font-size: 14px;">Categoría</th>
+                                <th style="padding: 12px; text-align: center; font-weight: 600; font-size: 14px;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientTableBody">
+                            <!-- Se llenará dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="noDataMessage" style="display: none; text-align: center; padding: 40px; color: #999;">
+                    📭 No hay pacientes registrados
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para ver detalles del paciente -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📋 Detalles del Paciente</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Se llenará dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Sistema de autenticación -->
+    <div id="authOverlay" class="auth-overlay" style="display: none;">
+        <!-- Login simple -->
+        <div id="loginBox" class="auth-box">
+            <div class="auth-header">
+                <div class="auth-icon">🔒</div>
+                <h2 class="auth-title">Acceso al Panel de Administración</h2>
+                <p class="auth-subtitle">Introduzca la contraseña para acceder a los datos</p>
+            </div>
+            <div id="loginError" class="auth-error"></div>
+            <form id="loginForm" onsubmit="login(event)">
+                <div class="auth-input-group">
+                    <label class="auth-label">Contraseña</label>
+                    <input type="password" id="loginPassword" class="auth-input" required placeholder="Introduzca la contraseña" autofocus>
+                </div>
+                <button type="submit" class="auth-button">
+                    🔓 Acceder
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        // ============================================
+        // SISTEMA DE AUTENTICACIÓN SIMPLIFICADO
+        // Contraseña fija: UARHCULB
+        // Solo protege visualización de datos
+        // ============================================
+
+        let isAuthenticated = false;
+        
+        // Hash SHA-256 de la contraseña "UARHCULB"
+        const ADMIN_PASSWORD_HASH = "04687c2d74feb9239533f3abe219ea874dc2d183a3f78122cd70b0c126b5c576";
+
+        // Hash SHA-256 para contraseñas
+        async function hashPassword(password) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        // Verificar autenticación al cargar
+        window.addEventListener('DOMContentLoaded', function() {
+            checkAuthentication();
+        });
+
+        // Verificar si hay sesión activa
+        function checkAuthentication() {
+            const sessionActive = sessionStorage.getItem('authSession');
+            
+            if (sessionActive === 'active') {
+                // Sesión activa
+                isAuthenticated = true;
+                showAuthenticatedUI();
+            } else {
+                // No autenticado
+                isAuthenticated = false;
+                showLoginRequired();
+            }
+        }
+
+        // Mostrar pantalla de login requerido
+        function showLoginRequired() {
+            // Bloquear panel de administración
+            const adminPanel = document.getElementById('adminPanel');
+            adminPanel.classList.add('locked-panel');
+            
+            // Mostrar mensaje de desbloqueo
+            if (!document.getElementById('unlockMsg')) {
+                const unlockMsg = document.createElement('div');
+                unlockMsg.id = 'unlockMsg';
+                unlockMsg.className = 'unlock-message';
+                unlockMsg.innerHTML = `
+                    <div class="icon">🔒</div>
+                    <h3 style="color: #333; margin-bottom: 10px;">Panel Protegido</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Requiere contraseña para acceder</p>
+                    <button class="unlock-button" onclick="showLogin()">
+                        🔓 Introducir Contraseña
+                    </button>
+                `;
+                adminPanel.style.position = 'relative';
+                adminPanel.appendChild(unlockMsg);
+            }
+        }
+
+        // Mostrar pantalla de login
+        function showLogin() {
+            document.getElementById('authOverlay').style.display = 'flex';
+            document.getElementById('loginBox').style.display = 'block';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('loginPassword').focus();
+        }
+
+        // Login
+        async function login(event) {
+            event.preventDefault();
+            
+            const password = document.getElementById('loginPassword').value;
+            const errorDiv = document.getElementById('loginError');
+            
+            // Verificar contraseña
+            const passwordHash = await hashPassword(password);
+            
+            if (passwordHash === ADMIN_PASSWORD_HASH) {
+                // Login exitoso
+                sessionStorage.setItem('authSession', 'active');
+                isAuthenticated = true;
+                
+                document.getElementById('authOverlay').style.display = 'none';
+                document.getElementById('loginPassword').value = '';
+                
+                // Remover bloqueo del panel
+                const adminPanel = document.getElementById('adminPanel');
+                adminPanel.classList.remove('locked-panel');
+                const unlockMsg = document.getElementById('unlockMsg');
+                if (unlockMsg) unlockMsg.remove();
+                
+                showAuthenticatedUI();
+                
+            } else {
+                // Login fallido
+                errorDiv.textContent = '❌ Contraseña incorrecta. Intente nuevamente.';
+                errorDiv.style.display = 'block';
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('loginPassword').focus();
+                
+                // Ocultar error después de 3 segundos
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // Mostrar UI autenticada
+        function showAuthenticatedUI() {
+            document.getElementById('sessionInfo').style.display = 'flex';
+            updateStats();
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('¿Desea cerrar la sesión?')) {
+                sessionStorage.removeItem('authSession');
+                isAuthenticated = false;
+                document.getElementById('sessionInfo').style.display = 'none';
+                
+                // Ocultar lista de pacientes si está visible
+                document.getElementById('patientListContainer').style.display = 'none';
+                
+                // Mostrar pantalla de login requerido
+                showLoginRequired();
+            }
+        }
+
+        // Verificar autenticación antes de ejecutar función
+        function checkAuthAndExecute(func) {
+            if (!isAuthenticated) {
+                showLogin();
+            } else {
+                func();
+            }
+        }
+
+        // Cerrar modal de autenticación
+        function closeAuthModal() {
+            document.getElementById('authOverlay').style.display = 'none';
+        }
+
+        // Cerrar modal con ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeAuthModal();
+            }
+        });
+
+        // ============================================
+        // FUNCIONES ORIGINALES (Base de datos, etc.)
+        // ============================================
+
+        // Base de datos local (localStorage)
+        let responses = JSON.parse(localStorage.getItem('lysholmResponses')) || [];
+
+        // Actualizar estadísticas al cargar
+        updateStats();
+
+        // Calcular puntuación
+        function calculateScore() {
+            const form = document.getElementById('lysholmForm');
+            let score = 0;
+
+            // Sumar todos los valores de la escala de Lysholm
+            const fields = ['cojera', 'apoyo', 'bloqueo', 'inestabilidad', 'dolor', 'hinchazon', 'escaleras', 'cuclillas'];
+            
+            let allFieldsFilled = true;
+            fields.forEach(field => {
+                const value = form.querySelector(`input[name="${field}"]:checked`);
+                if (value) {
+                    score += parseInt(value.value);
+                } else {
+                    allFieldsFilled = false;
+                }
+            });
+
+            if (!allFieldsFilled) {
+                alert('⚠️ Por favor, complete todas las preguntas de la Escala de Lysholm para calcular la puntuación.');
+                return;
+            }
+
+            // Determinar categoría
+            let category = '';
+            if (score >= 84 && score <= 100) {
+                category = 'Muy bueno / Bueno';
+            } else if (score >= 65 && score <= 83) {
+                category = 'Regular';
+            } else {
+                category = 'Malo';
+            }
+
+            // Mostrar puntuación
+            document.getElementById('scoreNumber').textContent = score;
+            document.getElementById('scoreCategory').textContent = category;
+            document.getElementById('scoreDisplay').style.display = 'block';
+
+            // Scroll suave a la puntuación
+            document.getElementById('scoreDisplay').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Enviar formulario
+        document.getElementById('lysholmForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Calcular puntuación primero
+            const form = this;
+            let score = 0;
+            const fields = ['cojera', 'apoyo', 'bloqueo', 'inestabilidad', 'dolor', 'hinchazon', 'escaleras', 'cuclillas'];
+            
+            fields.forEach(field => {
+                const value = form.querySelector(`input[name="${field}"]:checked`);
+                if (value) {
+                    score += parseInt(value.value);
+                }
+            });
+
+            // Recopilar datos del formulario
+            const formData = new FormData(form);
+            const data = {
+                timestamp: new Date().toISOString(),
+                momento: formData.get('momento'),
+                dni: formData.get('dni'),
+                fechaCirugia: formData.get('fechaCirugia'),
+                edad: formData.get('edad'),
+                sexo: formData.get('sexo'),
+                cojera: formData.get('cojera'),
+                apoyo: formData.get('apoyo'),
+                bloqueo: formData.get('bloqueo'),
+                inestabilidad: formData.get('inestabilidad'),
+                dolor: formData.get('dolor'),
+                hinchazon: formData.get('hinchazon'),
+                escaleras: formData.get('escaleras'),
+                cuclillas: formData.get('cuclillas'),
+                tegner: formData.get('tegner'),
+                satisfaccion: formData.get('satisfaccion'),
+                volveria: formData.get('volveria'),
+                lysholmScore: score
+            };
+
+            // Guardar en base de datos
+            responses.push(data);
+            localStorage.setItem('lysholmResponses', JSON.stringify(responses));
+
+            // Mostrar mensaje de éxito
+            document.getElementById('successMessage').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+
+            // Actualizar estadísticas
+            updateStats();
+
+            // Reiniciar formulario
+            form.reset();
+            document.getElementById('scoreDisplay').style.display = 'none';
+
+            // Scroll al inicio
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Actualizar estadísticas
+        function updateStats() {
+            const total = responses.length;
+            document.getElementById('totalResponses').textContent = total;
+
+            if (total > 0) {
+                const avgScore = responses.reduce((sum, r) => sum + r.lysholmScore, 0) / total;
+                document.getElementById('avgScore').textContent = avgScore.toFixed(1);
+
+                const preOp = responses.filter(r => r.momento === 'pre').length;
+                const postOp = responses.filter(r => r.momento !== 'pre').length;
+                
+                document.getElementById('preOpCount').textContent = preOp;
+                document.getElementById('postOpCount').textContent = postOp;
+            }
+        }
+
+        // Exportar a Excel
+        function exportToExcel() {
+            if (responses.length === 0) {
+                alert('⚠️ No hay datos para exportar.');
+                return;
+            }
+
+            // Preparar datos para Excel
+            const excelData = responses.map(r => ({
+                'Fecha Respuesta': new Date(r.timestamp).toLocaleString('es-ES'),
+                'Momento': r.momento === 'pre' ? 'Pre-operatorio' : 
+                           r.momento === 'post3' ? 'Post-op 3m' :
+                           r.momento === 'post6' ? 'Post-op 6m' : 'Post-op 12m',
+                'DNI': r.dni,
+                'Fecha Cirugía': r.fechaCirugia || 'N/A',
+                'Edad': r.edad,
+                'Sexo': r.sexo,
+                'Cojera': r.cojera,
+                'Apoyo': r.apoyo,
+                'Bloqueo': r.bloqueo,
+                'Inestabilidad': r.inestabilidad,
+                'Dolor': r.dolor,
+                'Hinchazón': r.hinchazon,
+                'Escaleras': r.escaleras,
+                'Cuclillas': r.cuclillas,
+                'Tegner': r.tegner,
+                'Satisfacción': r.satisfaccion || 'N/A',
+                'Volvería a operarse': r.volveria || 'N/A',
+                'LYSHOLM TOTAL': r.lysholmScore,
+                'Categoría': r.lysholmScore >= 84 ? 'Muy bueno/Bueno' :
+                            r.lysholmScore >= 65 ? 'Regular' : 'Malo'
+            }));
+
+            // Crear libro de Excel
+            const ws = XLSX.utils.json_to_sheet(excelData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Respuestas Lysholm");
+
+            // Descargar archivo
+            const fecha = new Date().toISOString().split('T')[0];
+            XLSX.writeFile(wb, `Lysholm_Tegner_${fecha}.xlsx`);
+
+            alert('✅ Archivo Excel descargado correctamente.');
+        }
+
+        // Mostrar/ocultar lista de pacientes
+        function togglePatientList() {
+            const container = document.getElementById('patientListContainer');
+            if (container.style.display === 'none') {
+                container.style.display = 'block';
+                renderPatientTable();
+            } else {
+                container.style.display = 'none';
+            }
+        }
+
+        // Renderizar tabla de pacientes
+        function renderPatientTable(filteredData = null) {
+            const data = filteredData || responses;
+            const tbody = document.getElementById('patientTableBody');
+            const noDataMsg = document.getElementById('noDataMessage');
+            
+            if (data.length === 0) {
+                tbody.innerHTML = '';
+                noDataMsg.style.display = 'block';
+                return;
+            }
+            
+            noDataMsg.style.display = 'none';
+            
+            // Ordenar por fecha más reciente primero
+            const sortedData = [...data].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            tbody.innerHTML = sortedData.map((patient, index) => {
+                const originalIndex = responses.indexOf(patient);
+                const fecha = new Date(patient.timestamp).toLocaleDateString('es-ES');
+                const momento = patient.momento === 'pre' ? 'Pre-op' : 
+                               patient.momento === 'post3' ? 'Post-op 3m' :
+                               patient.momento === 'post6' ? 'Post-op 6m' : 'Post-op 12m';
+                
+                let categoryClass = '';
+                let categoryText = '';
+                if (patient.lysholmScore >= 84) {
+                    categoryClass = 'category-excelente';
+                    categoryText = 'Muy bueno';
+                } else if (patient.lysholmScore >= 65) {
+                    categoryClass = 'category-regular';
+                    categoryText = 'Regular';
+                } else {
+                    categoryClass = 'category-malo';
+                    categoryText = 'Malo';
+                }
+                
+                return `
+                    <tr>
+                        <td>${fecha}</td>
+                        <td><strong>${patient.dni}</strong></td>
+                        <td>${patient.edad}</td>
+                        <td>${patient.sexo === 'hombre' ? 'M' : patient.sexo === 'mujer' ? 'F' : 'N/A'}</td>
+                        <td><span class="moment-badge">${momento}</span></td>
+                        <td style="text-align: center;"><strong style="color: #667eea; font-size: 16px;">${patient.lysholmScore}</strong></td>
+                        <td style="text-align: center;"><span class="category-badge ${categoryClass}">${categoryText}</span></td>
+                        <td style="text-align: center;">
+                            <button class="btn-action btn-view" onclick="viewPatientDetails(${originalIndex})" title="Ver detalles">
+                                👁️ Ver
+                            </button>
+                            <button class="btn-action btn-delete" onclick="deletePatient(${originalIndex})" title="Eliminar">
+                                🗑️ Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Filtrar pacientes
+        function filterPatients() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const momentoFilter = document.getElementById('filterMomento').value;
+            
+            let filtered = responses;
+            
+            // Filtrar por búsqueda de DNI
+            if (searchTerm) {
+                filtered = filtered.filter(p => p.dni.toLowerCase().includes(searchTerm));
+            }
+            
+            // Filtrar por momento
+            if (momentoFilter) {
+                filtered = filtered.filter(p => p.momento === momentoFilter);
+            }
+            
+            renderPatientTable(filtered);
+        }
+
+        // Buscar en tiempo real
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', filterPatients);
+            }
+        });
+
+        // Ver detalles de un paciente
+        function viewPatientDetails(index) {
+            const patient = responses[index];
+            const modalBody = document.getElementById('modalBody');
+            
+            const momentoText = patient.momento === 'pre' ? 'Pre-operatorio' : 
+                               patient.momento === 'post3' ? 'Post-operatorio (3 meses)' :
+                               patient.momento === 'post6' ? 'Post-operatorio (6 meses)' : 
+                               'Post-operatorio (12 meses)';
+            
+            const categoryText = patient.lysholmScore >= 84 ? 'Muy bueno / Bueno' :
+                                patient.lysholmScore >= 65 ? 'Regular' : 'Malo';
+            
+            modalBody.innerHTML = `
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+                    <div style="font-size: 48px; font-weight: bold; margin-bottom: 10px;">${patient.lysholmScore}</div>
+                    <div style="font-size: 18px;">${categoryText}</div>
+                </div>
+                
+                <h3 style="color: #667eea; margin-top: 25px; margin-bottom: 15px; font-size: 16px;">📊 DATOS GENERALES</h3>
+                <div class="detail-row">
+                    <div class="detail-label">Fecha de registro:</div>
+                    <div class="detail-value">${new Date(patient.timestamp).toLocaleString('es-ES')}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">DNI:</div>
+                    <div class="detail-value"><strong>${patient.dni}</strong></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Momento:</div>
+                    <div class="detail-value">${momentoText}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Fecha de cirugía:</div>
+                    <div class="detail-value">${patient.fechaCirugia || 'No especificada'}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Edad:</div>
+                    <div class="detail-value">${patient.edad} años</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Sexo:</div>
+                    <div class="detail-value">${patient.sexo === 'hombre' ? 'Hombre' : patient.sexo === 'mujer' ? 'Mujer' : 'Prefiero no contestar'}</div>
+                </div>
+                
+                <h3 style="color: #667eea; margin-top: 25px; margin-bottom: 15px; font-size: 16px;">🦵 ESCALA DE LYSHOLM</h3>
+                <div class="detail-row">
+                    <div class="detail-label">Cojera:</div>
+                    <div class="detail-value">${patient.cojera} puntos</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Apoyo:</div>
+                    <div class="detail-value">${patient.apoyo} puntos</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Bloqueo y enganche:</div>
+                    <div class="detail-value">${patient.bloqueo} puntos</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Inestabilidad:</div>
+                    <div class="detail-value">${patient.inestabilidad} puntos</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Dolor:</div>
+                    <div class="detail-value">${patient.dolor} puntos</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Hinchazón:</div>
+                    <div class="detail-value">${patient.hinchazon} puntos</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Subida de escaleras:</div>
+                    <div class="detail-value">${patient.escaleras} puntos</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Ponerse en cuclillas:</div>
+                    <div class="detail-value">${patient.cuclillas} puntos</div>
+                </div>
+                
+                <h3 style="color: #667eea; margin-top: 25px; margin-bottom: 15px; font-size: 16px;">🏃 ESCALA DE TEGNER</h3>
+                <div class="detail-row">
+                    <div class="detail-label">Nivel de actividad:</div>
+                    <div class="detail-value"><strong>Nivel ${patient.tegner}</strong></div>
+                </div>
+                
+                ${patient.satisfaccion ? `
+                <h3 style="color: #667eea; margin-top: 25px; margin-bottom: 15px; font-size: 16px;">😊 SATISFACCIÓN</h3>
+                <div class="detail-row">
+                    <div class="detail-label">Satisfacción general:</div>
+                    <div class="detail-value">${patient.satisfaccion}/10</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">¿Volvería a operarse?:</div>
+                    <div class="detail-value">${patient.volveria === 'si' ? 'Sí' : patient.volveria === 'no' ? 'No' : 'No está seguro/a'}</div>
+                </div>
+                ` : ''}
+                
+                <div style="margin-top: 30px; text-align: right;">
+                    <button class="btn-action btn-delete" onclick="deletePatient(${index}); closeModal();" style="padding: 10px 20px; font-size: 14px;">
+                        🗑️ Eliminar este paciente
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('detailModal').style.display = 'block';
+        }
+
+        // Cerrar modal
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Eliminar paciente individual
+        function deletePatient(index) {
+            if (!isAuthenticated) {
+                showLogin();
+                return;
+            }
+            
+            const patient = responses[index];
+            if (confirm(`⚠️ ¿Está seguro de que desea eliminar el registro del paciente con DNI ${patient.dni}?\n\nPuntuación Lysholm: ${patient.lysholmScore}\nFecha: ${new Date(patient.timestamp).toLocaleDateString('es-ES')}\n\nEsta acción no se puede deshacer.`)) {
+                // Eliminar del array
+                responses.splice(index, 1);
+                
+                // Guardar en localStorage
+                localStorage.setItem('lysholmResponses', JSON.stringify(responses));
+                
+                // Actualizar visualización
+                updateStats();
+                renderPatientTable();
+                
+                // Mensaje de confirmación
+                alert('✅ Paciente eliminado correctamente.');
+            }
+        }
+
+        // Borrar todos los datos
+        function clearAllData() {
+            if (!isAuthenticated) {
+                showLogin();
+                return;
+            }
+            
+            if (confirm('⚠️ ¿Está seguro de que desea borrar TODOS los datos? Esta acción no se puede deshacer.')) {
+                if (confirm('⚠️ ÚLTIMA CONFIRMACIÓN: Se borrarán ' + responses.length + ' respuestas. ¿Continuar?')) {
+                    localStorage.removeItem('lysholmResponses');
+                    responses = [];
+                    updateStats();
+                    // Ocultar lista de pacientes si está visible
+                    document.getElementById('patientListContainer').style.display = 'none';
+                    alert('✅ Todos los datos han sido eliminados.');
+                }
+            }
+        }
+        // Convertir DNI a mayúsculas automáticamente
+        document.getElementById('dniInput').addEventListener('input', function(e) {
+            this.value = this.value.toUpperCase();
+        });
+
+        // Validar formato de DNI español
+        function validarDNI(dni) {
+            const dniRegex = /^[0-9]{8}[A-Z]$/;
+            if (!dniRegex.test(dni)) return false;
+            
+            const letras = 'TRWAGMYFPDXBNJZSQVHLCKE';
+            const numero = dni.substr(0, 8);
+            const letra = dni.substr(8, 1);
+            
+            return letras[numero % 23] === letra;
+        }
+
+        // Añadir validación al envío del formulario
+        document.getElementById('lysholmForm').addEventListener('submit', function(e) {
+            const dni = document.getElementById('dniInput').value;
+            if (!validarDNI(dni)) {
+                // Si el DNI no es válido, mostrar advertencia pero permitir continuar
+                if (!confirm('⚠️ El DNI introducido no parece válido. ¿Desea continuar de todas formas?')) {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        }, true);
+    </script>
+</body>
+</html>
